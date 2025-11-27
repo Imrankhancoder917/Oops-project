@@ -1,0 +1,224 @@
+Complete Project Working Flow (Bank Management System)
+
+This section explains how the entire program works internally, step-by-step — from launching the system to performing each banking operation.
+
+🏁 1. Program Start
+
+When the program starts:
+
+A HashMap<Integer, Account> accounts is created to store all accounts.
+
+Account ID and customer ID counters (accSeq, custSeq) initialize at 1.
+
+A menu is displayed in a loop until the user chooses Exit (0).
+
+📜 2. Displaying the Menu
+
+The program continuously shows:
+
+==== BANK MENU ====
+1. Open Account
+2. Deposit
+3. Withdraw
+4. Transfer
+5. View Statement
+6. List All Accounts
+7. Search Accounts
+0. Exit
+Choose:
+
+
+User enters a choice → corresponding method is called.
+
+🧑‍💼 3. Opening a New Account
+
+Method: openAccount()
+
+Flow:
+
+Ask user for customer name.
+
+Create Customer object with:
+
+Auto-increment custSeq
+
+Name
+
+Create Account object with:
+
+Auto-increment accSeq
+
+Customer object
+
+Initial balance = 0
+
+Store new account in accounts HashMap.
+
+Print generated account ID.
+
+Result:
+A new customer and account are created and saved.
+
+💰 4. Deposit Operation
+
+Method: deposit()
+
+Flow:
+
+Enter Account ID.
+
+Program checks HashMap:
+
+If ID does not exist → show error.
+
+Enter deposit amount.
+
+balance += amount
+
+Add message to transaction history:
+
+Deposited: <amount>
+
+
+Print success message.
+
+🏧 5. Withdraw Operation
+
+Method: withdraw()
+
+Flow:
+
+Enter Account ID.
+
+Check if account exists.
+
+Enter withdrawal amount.
+
+If balance < amount → reject.
+
+Otherwise:
+
+balance -= amount
+
+Add history:
+
+Withdrawn: <amount>
+
+
+Print success message.
+
+🔁 6. Transfer Operation
+
+Method: transfer()
+
+Flow:
+
+Enter source account ID.
+
+Enter destination account ID.
+
+Validate both accounts exist.
+
+Enter amount.
+
+Check source balance:
+
+If insufficient → show error.
+
+Otherwise:
+
+Source: withdraw(amount)
+
+Destination: deposit(amount)
+
+Print success message.
+
+📄 7. Viewing Account Statement
+
+Method: statement()
+
+Flow:
+
+Enter Account ID.
+
+Validate account.
+
+Print:
+
+All transactions (deposit & withdraw history)
+
+Current balance
+
+Example output:
+
+== STATEMENT for Acc 1 ==
+Deposited: 1000
+Withdrawn: 200
+Current Balance: 800
+
+📋 8. List All Accounts
+
+Method: listAll()
+
+Flow:
+
+Loop through accounts.values()
+
+Print each account using toString():
+
+accountId | customerName | balance
+
+🔍 9. Search Accounts by Name
+
+Method: search()
+
+Flow:
+
+Get search keyword.
+
+Convert to lowercase.
+
+Loop through all accounts.
+
+If customer.name.toLowerCase().contains(key) → print account.
+
+Shows all matching accounts.
+
+🛑 10. Exit Program
+
+User enters 0 → program prints "Thank you!" and stops.
+
+🧠 Backend Objects Summary
+Customer
+
+id
+
+name
+
+Account
+
+accountId
+
+Customer object
+
+balance
+
+List<String> transactions
+
+Methods:
+
+deposit()
+
+withdraw()
+
+toString()
+
+bank (Main Class)
+
+Contains:
+
+HashMap of all accounts
+
+Menu system
+
+All operations
